@@ -262,7 +262,7 @@ def sc_flags(w, h, c1, c2, label):
 def tile(page, x, y, w, h, n, reg, kicker, sure, headline, body, scene,
          why=None, source=None, big=False):
     d = ImageDraw.Draw(page)
-    sh = 88 if big else 42
+    sh = 88 if big else 44
     page.paste(scene(w, sh), (x, y))
     d = ImageDraw.Draw(page)
     badge_num(d, x + 6, y + 6, n, REGCOL[reg])
@@ -271,16 +271,16 @@ def tile(page, x, y, w, h, n, reg, kicker, sure, headline, body, scene,
     sw = d.textlength(sure, font=SANS_B(10)) + 10
     chip(d, x + w - sw, ky - 1, sure, SURE_FILL[sure])
     hy = ky + (17 if big else 13)
-    hy = text_block(d, x + 2, hy, headline, SERIF_B(22 if big else 16.5), INK,
-                    w - 4, 24 if big else 18, 3 if big else 2)
-    by = text_block(d, x + 2, hy + 2, body, SANS(13.5 if big else 11.5), (52, 54, 60),
-                    w - 4, 16.5 if big else 14, 3 if big else 2)
+    hy = text_block(d, x + 2, hy, headline, SERIF_B(22 if big else 17.5), INK,
+                    w - 4, 24 if big else 19, 3 if big else 2)
+    by = text_block(d, x + 2, hy + 2, body, SANS(14 if big else 12.5), (52, 54, 60),
+                    w - 4, 17 if big else 15.5, 3 if big else 2)
     if why:
         wy = by + 4
         d.text((x + 2, wy), "WHY IT MATTERS ", font=SANS_B(11), fill=RED)
         wx = x + 2 + d.textlength("WHY IT MATTERS ", font=SANS_B(11))
         d.text((wx, wy + 0.5), why, font=SANS_O(11.5), fill=(52, 54, 60))
-    if source:
+    if source and big:
         d.text((x + 2, y + h - 13), source, font=SANS(9), fill=GREY)
 
 LAND = [
@@ -373,7 +373,7 @@ def main():
     dt = "Friday 27 November 2026"
     f = SERIF_B(63)
     d.text(((W - d.textlength(dt, font=f)) / 2, 36), dt, font=f, fill=INK)
-    sub = "US says it disabled a blockade runner · Chinese shares soar · New Zealand's coalition falls a seat short"
+    sub = "US disables a blockade runner · Russia fires 155 drones · Chinese shares soar · 16 hunger hotspots"
     f2 = SERIF_I(19)
     d.text(((W - d.textlength(sub, font=f2)) / 2, 112), sub, font=f2, fill=RED)
     # region tabs
@@ -429,28 +429,28 @@ def main():
     small = [
         (4, "E. EUROPE", "UKRAINE · WAR", "OFFICIAL", "Russian drones hit rail and power",
          "110 of 155 downed; 9 regions hit; 4 killed, 3 in Nizhyn.", sc_drones, "Ukrainian Air Force · Ukrinform"),
-        (5, "E. EUROPE", "SEVERODVINSK", "OFFICIAL", "Putin commissions a Zircon-armed sub",
+        (5, "E. EUROPE", "SEVERODVINSK", "OFFICIAL", "Putin commissions Zircon sub",
          "Nuclear boat Perm is the first with Zircons as standard.", sc_sub, "Kremlin · Al Jazeera"),
-        (6, "EUROPE", "BERLIN · BUDGET", "OFFICIAL", "Germany's parliament backs a €556bn budget",
-         "Passed 317-260; €210.4bn new borrowing, 2nd only to 2021.",
+        (6, "EUROPE", "BERLIN · BUDGET", "OFFICIAL", "Germany backs €556bn budget",
+         "€210.4bn new borrowing: 2nd only to 2021.",
          lambda w, h: sc_building(w, h, GOLD, "317-260"), "Bundestag · Reuters · DW"),
-        (7, "AFRICA", "MOMBASA · JUSTICE", "OFFICIAL", "Starvation-cult pastor convicted in Kenya",
+        (7, "AFRICA", "MOMBASA · JUSTICE", "OFFICIAL", "Cult pastor convicted in Kenya",
          "Paul Mackenzie is guilty of manslaughter in 123 deaths.",
          lambda w, h: sc_court(w, h, "GUILTY"), "Mombasa court · BBC · Al Jazeera"),
-        (8, "N. AMERICA", "OTTAWA · RIGHTS", "OFFICIAL", "Canada's top court upholds most of Bill 21",
+        (8, "N. AMERICA", "OTTAWA · RIGHTS", "OFFICIAL", "Top court upholds most of Bill 21",
          "Quebec's religious-symbols ban for public staff stands.",
          lambda w, h: sc_building(w, h, (40, 130, 76), "UPHELD", (200, 40, 50)), "Supreme Court of Canada · CBC"),
-        (9, "EUROPE", "ROME · HUNGER", "OFFICIAL", "Hunger set to deepen in 16 hotspots, UN says",
+        (9, "EUROPE", "ROME · HUNGER", "OFFICIAL", "UN warns of 16 hunger hotspots",
          "Gravest in Sudan, South Sudan, Nigeria, Yemen.", sc_bowl, "FAO · WFP · CBC"),
-        (10, "MIDDLE EAST", "GAZA CITY · WAR", "REPORTED", "Strike on Gaza MSF clinic kills 2 staff",
+        (10, "MIDDLE EAST", "GAZA CITY · WAR", "REPORTED", "Gaza clinic strike kills 2 staff",
          "MSF: a direct hit. Israel: the two were Hamas fighters.", sc_clinic, "MSF · Israeli military · BBC"),
-        (11, "SOUTH ASIA", "NEW DELHI", "REPORTED", "India's cabinet backs a 50% bigger parliament",
+        (11, "SOUTH ASIA", "NEW DELHI", "REPORTED", "India backs a bigger parliament",
          "Lok Sabha seats rise by half; a 33% quota for women.",
          lambda w, h: sc_building(w, h, (200, 120, 20), "+50% SEATS"), "The Hindu · Reuters"),
-        (12, "EAST ASIA", "TOKYO · SPORT", "OFFICIAL", "Malinin skates to a world-record 114.81",
+        (12, "EAST ASIA", "TOKYO · SPORT", "OFFICIAL", "World-record 114.81 for Malinin",
          "Beats Nathan Chen's 113.97 from 2022.", sc_skater, "ISU · Japan Times"),
-        (13, "LATIN AMERICA", "MEXICO CITY", "ON RECORD", "Mexico protests a US tip line on cartels",
-         "Sheinbaum: coordination, not subordination.",
+        (13, "LATIN AMERICA", "MEXICO CITY", "ON RECORD", "Mexico protests US tip line",
+         "On cartels: coordination, not subordination.",
          lambda w, h: sc_flags(w, h, (20, 120, 70), NAVY2, "FORMAL PROTEST"), "Mexican presidency · Al Jazeera"),
     ]
     sw, sh2, sgap = 193, 143, 6
@@ -465,7 +465,7 @@ def main():
     cols_x = [MX, MX + 232, MX + 464]
     for i, (n, reg, place, text) in enumerate(LIST):
         col, row = divmod(i, 9)
-        x, y = cols_x[col], ly + 24 + row * 14.5
+        x, y = cols_x[col], ly + 24 + row * 15
         d.rectangle([x, y + 1, x + 15, y + 13], fill=REGCOL[reg])
         d.text((x + 7.5 - d.textlength(str(n), font=SANS_B(9)) / 2, y + 2), str(n),
                font=SANS_B(9), fill=(255, 255, 255))
@@ -491,7 +491,7 @@ def main():
     fx = MX + 62
     for lab in ["OFFICIAL", "CONFIRMED", "REPORTED", "ON RECORD", "CLAIM"]:
         fx += chip(d, fx, fy - 2, lab, SURE_FILL[lab]) + 5
-    d.text((fx + 4, fy), "authority's word · 2+ outlets",
+    d.text((fx + 4, fy), "Sources: Reuters · AP · BBC · DW",
            font=SANS(9.5), fill=GREY)
     r2 = "All stories: Fri 27 Nov 2026, UTC. Drawn scenes, not photos."
     d.text((W - MX - d.textlength(r2, font=SANS(10)), fy), r2, font=SANS(10), fill=GREY)
