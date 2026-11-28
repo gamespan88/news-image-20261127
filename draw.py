@@ -262,7 +262,7 @@ def sc_flags(w, h, c1, c2, label):
 def tile(page, x, y, w, h, n, reg, kicker, sure, headline, body, scene,
          why=None, source=None, big=False):
     d = ImageDraw.Draw(page)
-    sh = 88 if big else 44
+    sh = 88 if big else 58
     page.paste(scene(w, sh), (x, y))
     d = ImageDraw.Draw(page)
     badge_num(d, x + 6, y + 6, n, REGCOL[reg])
@@ -306,13 +306,54 @@ LAND = [
 ]
 PINS = {  # story number -> (fx, fy, region) over the map box
     1: (0.56, 0.34, "MIDDLE EAST"), 2: (0.80, 0.36, "EAST ASIA"),
-    3: (0.94, 0.86, "OCEANIA"), 4: (0.47, 0.20, "E. EUROPE"),
-    5: (0.52, 0.10, "E. EUROPE"), 6: (0.44, 0.22, "EUROPE"),
-    7: (0.52, 0.58, "AFRICA"), 8: (0.13, 0.22, "N. AMERICA"),
-    9: (0.45, 0.30, "EUROPE"), 10: (0.545, 0.33, "MIDDLE EAST"),
+    3: (0.94, 0.86, "OCEANIA"), 4: (0.50, 0.16, "E. EUROPE"),
+    5: (0.425, 0.13, "EUROPE"), 6: (0.45, 0.23, "EUROPE"),
+    7: (0.52, 0.58, "AFRICA"), 8: (0.79, 0.62, "SE ASIA"),
+    9: (0.455, 0.32, "EUROPE"), 10: (0.545, 0.33, "MIDDLE EAST"),
     11: (0.66, 0.40, "SOUTH ASIA"), 12: (0.85, 0.32, "EAST ASIA"),
-    13: (0.10, 0.44, "LATIN AMERICA"),
+    13: (0.535, 0.26, "E. EUROPE"),
 }
+
+def sc_cyber(w, h):
+    img = Image.new("RGB", (w, h), (22, 30, 52)); d = ImageDraw.Draw(img)
+    d.rectangle([10, 6, 70, h - 16], fill=(38, 48, 74))
+    for r in range(3):
+        for c in range(4):
+            col = (250, 200, 90) if (r * 4 + c) % 3 else (70, 80, 105)
+            d.rectangle([16 + c * 13, 10 + r * 9, 24 + c * 13, 16 + r * 9], fill=col)
+    d.rectangle([92, 8, 168, h - 22], fill=(10, 14, 24), outline=(90, 200, 220), width=1)
+    midy = (h - 14) // 2
+    d.line([98, midy, 118, midy, 126, midy - 8, 134, midy, 162, midy],
+           fill=(255, 90, 80), width=2)
+    banner(d, w, h, "OFFLINE", fill=RED)
+    return img
+
+def sc_bogor(w, h):
+    img = Image.new("RGB", (w, h), (146, 116, 74)); d = ImageDraw.Draw(img)
+    d.polygon([(0, h - 16), (0, 14), (70, 26), (130, 10), (w, 22), (w, h - 16)],
+              fill=(122, 94, 56))
+    d.polygon([(0, h - 16), (60, h - 30), (130, h - 18), (w, h - 28), (w, h - 16)],
+              fill=(96, 72, 42))
+    d.rectangle([84, h - 34, 112, h - 16], fill=(30, 24, 18))
+    for i, cx in enumerate((30, 52, 140, 162)):
+        yy = h - 30 + (i % 2) * 4
+        d.ellipse([cx, yy, cx + 5, yy + 5], fill=(240, 160, 40))
+    banner(d, w, h, "SEARCH ENDED", fill=(120, 40, 30))
+    return img
+
+def sc_truce(w, h):
+    img = Image.new("RGB", (w, h), (168, 205, 224)); d = ImageDraw.Draw(img)
+    d.rectangle([0, h - 26, w, h - 16], fill=(38, 96, 128))
+    for i in range(5):
+        x0 = 12 + i * 38
+        d.arc([x0, h - 24, x0 + 22, h - 14], 0, 180, fill=(120, 190, 220), width=2)
+    d.line([52, 8, 52, h - 24], fill=(70, 60, 50), width=2)
+    d.rectangle([52, 8, 76, 15], fill=(60, 110, 190))
+    d.rectangle([52, 15, 76, 22], fill=(245, 205, 60))
+    d.line([128, 8, 128, h - 24], fill=(70, 60, 50), width=2)
+    d.polygon([(128, 8), (152, 12), (128, 17)], fill=(245, 245, 245))
+    banner(d, w, h, "CEASEFIRE OFFER", fill=NAVY2)
+    return img
 
 def world_map(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(233, 238, 242), outline=(190, 196, 204))
@@ -332,7 +373,7 @@ def world_map(d, x, y, w, h):
         d.text((px - d.textlength(s, font=f) / 2, py - 6), s, font=f, fill=(255, 255, 255))
 
 LIST = [
-    (14, "EUROPE", "London", "Cyber incident shuts DWP sites"),
+    (14, "LATIN AMERICA", "Mexico City", "Protests US cartel tip line"),
     (15, "EUROPE", "Paris", "Q3 output revised down to -0.2%"),
     (16, "EUROPE", "Madrid", "Last rallies before Sun. vote"),
     (17, "EUROPE", "El Hierro", "8 dead on a migrant boat"),
@@ -355,10 +396,10 @@ LIST = [
     (34, "N. AMERICA", "Washington", "Air Force cloud breach"),
     (35, "N. AMERICA", "California", "OpenAI countersues Apple"),
     (36, "LATIN AMERICA", "San Juan", "Protests over power bills"),
-    (37, "E. EUROPE", "Kyiv", "Ukraine offers Black Sea truce"),
+    (37, "E. EUROPE", "Severodvinsk", "Perm sub joins, Zircons fitted"),
     (38, "SOUTH ASIA", "Dhaka", "Hasina sets 16 December return"),
     (39, "LATIN AMERICA", "Buenos Aires", "Bars central bank printing"),
-    (40, "SE ASIA", "Bogor", "Ends search for missing miners"),
+    (40, "N. AMERICA", "Ottawa", "Top court upholds Bill 21 in part"),
 ]
 
 def main():
@@ -373,7 +414,7 @@ def main():
     dt = "Friday 27 November 2026"
     f = SERIF_B(63)
     d.text(((W - d.textlength(dt, font=f)) / 2, 36), dt, font=f, fill=INK)
-    sub = "US disables a blockade runner · Russia fires 155 drones · Chinese shares soar · 16 hunger hotspots"
+    sub = "Russia fires 155 drones · Chinese shares soar · 16 hunger hotspots · US disables a blockade runner"
     f2 = SERIF_I(19)
     d.text(((W - d.textlength(sub, font=f2)) / 2, 112), sub, font=f2, fill=RED)
     # region tabs
@@ -429,17 +470,16 @@ def main():
     small = [
         (4, "E. EUROPE", "UKRAINE · WAR", "OFFICIAL", "Russian drones hit rail and power",
          "110 of 155 downed; 9 regions hit; 4 killed, 3 in Nizhyn.", sc_drones, "Ukrainian Air Force · Ukrinform"),
-        (5, "E. EUROPE", "SEVERODVINSK", "OFFICIAL", "Putin commissions Zircon sub",
-         "Nuclear boat Perm is the first with Zircons as standard.", sc_sub, "Kremlin · Al Jazeera"),
+        (5, "EUROPE", "LONDON · CYBER", "OFFICIAL", "Cyber incident hits UK benefits",
+         "DWP pulls its sites; payments go out by hand.", sc_cyber, "GOV.UK · ITV"),
         (6, "EUROPE", "BERLIN · BUDGET", "OFFICIAL", "Germany backs €556bn budget",
          "€210.4bn new borrowing: 2nd only to 2021.",
          lambda w, h: sc_building(w, h, GOLD, "317-260"), "Bundestag · Reuters · DW"),
         (7, "AFRICA", "MOMBASA · JUSTICE", "OFFICIAL", "Cult pastor convicted in Kenya",
          "Paul Mackenzie is guilty of manslaughter in 123 deaths.",
          lambda w, h: sc_court(w, h, "GUILTY"), "Mombasa court · BBC · Al Jazeera"),
-        (8, "N. AMERICA", "OTTAWA · RIGHTS", "OFFICIAL", "Top court upholds most of Bill 21",
-         "Quebec's religious-symbols ban for public staff stands.",
-         lambda w, h: sc_building(w, h, (40, 130, 76), "UPHELD", (200, 40, 50)), "Supreme Court of Canada · CBC"),
+        (8, "SE ASIA", "BOGOR · DISASTER", "OFFICIAL", "Indonesia ends search for miners",
+         "13 dead confirmed; 13 still missing at the mine.", sc_bogor, "AFP · Antara"),
         (9, "EUROPE", "ROME · HUNGER", "OFFICIAL", "UN warns of 16 hunger hotspots",
          "Gravest in Sudan, South Sudan, Nigeria, Yemen.", sc_bowl, "FAO · WFP · CBC"),
         (10, "MIDDLE EAST", "GAZA CITY · WAR", "REPORTED", "Gaza clinic strike kills 2 staff",
@@ -449,23 +489,22 @@ def main():
          lambda w, h: sc_building(w, h, (200, 120, 20), "+50% SEATS"), "The Hindu · Reuters"),
         (12, "EAST ASIA", "TOKYO · SPORT", "OFFICIAL", "World-record 114.81 for Malinin",
          "Beats Nathan Chen's 113.97 from 2022.", sc_skater, "ISU · Japan Times"),
-        (13, "LATIN AMERICA", "MEXICO CITY", "ON RECORD", "Mexico protests US tip line",
-         "On cartels: coordination, not subordination.",
-         lambda w, h: sc_flags(w, h, (20, 120, 70), NAVY2, "FORMAL PROTEST"), "Mexican presidency · Al Jazeera"),
+        (13, "E. EUROPE", "KYIV · DIPLOMACY", "REPORTED", "Kyiv offers a Black Sea ceasefire",
+         "Ukraine proposes safe shipping and farm exports.", sc_truce, "Ukrainian presidency · Reuters"),
     ]
-    sw, sh2, sgap = 193, 143, 6
+    sw, sh2, sgap = 193, 150, 6
     for i, s in enumerate(small):
         row, col = divmod(i, 5)
         tile(page, MX + col * (sw + sgap), 480 + row * (sh2 + 8), sw, sh2,
              s[0], s[1], s[2], s[3], s[4], s[5], s[6], source=s[7])
     # list zone
-    ly = 782
+    ly = 800
     d.text((MX, ly), "ALSO ON FRIDAY 27 NOVEMBER: 27 MORE STORIES, BY REGION",
            font=SANS_B(12.5), fill=INK)
     cols_x = [MX, MX + 232, MX + 464]
     for i, (n, reg, place, text) in enumerate(LIST):
         col, row = divmod(i, 9)
-        x, y = cols_x[col], ly + 24 + row * 15
+        x, y = cols_x[col], ly + 24 + row * 14
         d.rectangle([x, y + 1, x + 15, y + 13], fill=REGCOL[reg])
         d.text((x + 7.5 - d.textlength(str(n), font=SANS_B(9)) / 2, y + 2), str(n),
                font=SANS_B(9), fill=(255, 255, 255))
@@ -476,17 +515,17 @@ def main():
     d.text((MX + 706, ly + 140), "WHERE IT HAPPENED  pins = pictured stories",
            font=SANS_B(10), fill=GREY)
     # date check
-    dy = 938
-    d.rounded_rectangle([MX, dy, W - MX, dy + 50], 4, outline=RED, width=2)
-    d.text((MX + 8, dy + 6), "DATE CHECK", font=SANS_B(11), fill=RED)
+    dy = 952
+    d.rounded_rectangle([MX, dy, W - MX, dy + 44], 4, outline=RED, width=2)
+    d.text((MX + 8, dy + 5), "DATE CHECK", font=SANS_B(11), fill=RED)
     dc = ("Left out, from an earlier day: Kuwait drone deaths Thu 26 · EU budget summit Thu 26 · US storm outages Thu 26 · "
           "Niger Sanam attack Thu 26 · Ibiza tanker Thu 26 · Venezuela repeal Thu 26 · Macy's parade delay Wed 25 · "
           "US tariff plan Wed 25 · Cairo tanker fire Wed 25")
-    text_block(d, MX + 86, dy + 6, dc, SANS(11), (52, 54, 60), W - MX - (MX + 86) - 8, 14.5, 2)
-    d.text((MX + 86, dy + 36), "Left out, not yet happened: Taiwan local elections Sat 28 · Victoria state election Sat 28 · Spain's general election Sun 29",
-           font=SANS(11), fill=(52, 54, 60))
+    text_block(d, MX + 86, dy + 5, dc, SANS(10.5), (52, 54, 60), W - MX - (MX + 86) - 8, 13.5, 2)
+    d.text((MX + 86, dy + 30), "Left out, not yet happened: Taiwan local elections Sat 28 · Victoria state election Sat 28 · Spain's general election Sun 29",
+           font=SANS(10.5), fill=(52, 54, 60))
     # footer
-    fy = 998
+    fy = 1004
     d.text((MX, fy), "HOW SURE:", font=SANS_B(10.5), fill=INK)
     fx = MX + 62
     for lab in ["OFFICIAL", "CONFIRMED", "REPORTED", "ON RECORD", "CLAIM"]:
